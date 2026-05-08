@@ -1,0 +1,20 @@
+# Maven
+target/
+*.log
+*.pid
+app.log
+app.pid
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Certificate files
+*.crt
+*.pem
+import-cert*.bat
+
+# OS Files
+Thumbs.db
