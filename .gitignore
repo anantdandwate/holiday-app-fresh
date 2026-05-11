@@ -18,3 +18,8 @@ import-cert*.bat
 
 # OS Files
 Thumbs.db
+# github
+.github/
+
+# Claude
+.claude/

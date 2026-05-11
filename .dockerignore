@@ -1,0 +1,44 @@
+# Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+!README.md
+
+# Test files
+src/test/
+
+# Certificates and sensitive files
+*.pem
+*.key
+import-cert*.bat
+
+# Keep this specific certificate for Docker build
+!capgemini-intermediate.crt
+
+# Logs
+*.log
+app.pid
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Maven wrapper (optional - remove these lines if you want to include it)
+.mvn/
+mvnw
+mvnw.cmd

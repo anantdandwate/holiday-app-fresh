@@ -1,0 +1,96 @@
+version: '3.8'
+
+services:
+  holiday-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: holiday-api:latest
+    container_name: holiday-api
+    ports:
+      - "8080:8080"
+    environment:
+      # Spring Boot configuration
+      - SPRING_PROFILES_ACTIVE=prod
+      - SERVER_PORT=8080
+
+      # Logging
+      - LOGGING_LEVEL_ROOT=INFO
+      - LOGGING_LEVEL_COM_ACN_HOLIDAYAPI=DEBUG
+
+      # Nager.Date API configuration
+      - NAGER_API_BASE_URL=https://date.nager.at/api/v3
+
+      # RestTemplate timeouts (milliseconds)
+      - REST_TEMPLATE_CONNECTION_TIMEOUT=5000
+      - REST_TEMPLATE_READ_TIMEOUT=10000
+
+      # Cache configuration
+      - SPRING_CACHE_CAFFEINE_SPEC=maximumSize=500,expireAfterWrite=1h
+
+      # Holiday service configuration
+      - HOLIDAY_LAST_CELEBRATED_YEARS_TO_LOOK_BACK=2
+      - HOLIDAY_LAST_CELEBRATED_LIMIT=3
+
+      # Actuator endpoints
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,info,metrics,prometheus
+      - MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS=always
+
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+
+    restart: unless-stopped
+
+    # Resource limits (adjust based on your needs)
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '1'
+        reservations:
+          memory: 256M
+          cpus: '0.5'
+
+    networks:
+      - holiday-api-network
+
+networks:
+  holiday-api-network:
+    driver: bridge
+
+# Optional: Add Prometheus for monitoring
+# Uncomment to enable monitoring stack
+#
+# services:
+#   prometheus:
+#     image: prom/prometheus:latest
+#     container_name: prometheus
+#     ports:
+#       - "9090:9090"
+#     volumes:
+#       - ./prometheus.yml:/etc/prometheus/prometheus.yml
+#       - prometheus-data:/prometheus
+#     command:
+#       - '--config.file=/etc/prometheus/prometheus.yml'
+#     networks:
+#       - holiday-api-network
+#
+#   grafana:
+#     image: grafana/grafana:latest
+#     container_name: grafana
+#     ports:
+#       - "3000:3000"
+#     environment:
+#       - GF_SECURITY_ADMIN_PASSWORD=admin
+#     volumes:
+#       - grafana-data:/var/lib/grafana
+#     networks:
+#       - holiday-api-network
+#
+# volumes:
+#   prometheus-data:
+#   grafana-data:
