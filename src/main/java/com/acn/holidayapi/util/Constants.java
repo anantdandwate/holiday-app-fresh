@@ -32,8 +32,8 @@ public final class Constants {
     // Validation Messages
     public static final String VALIDATION_COUNTRY_CODE_BLANK = "Country code cannot be blank";
     public static final String VALIDATION_COUNTRY_CODE_SIZE = "Country code must be exactly 2 characters";
-    public static final String VALIDATION_YEAR_MIN = "Year must be 1900 or later";
-    public static final String VALIDATION_YEAR_MAX = "Year must be 2100 or earlier";
+    public static final String VALIDATION_YEAR_MIN = "Year must be 2015 or later (Nager.Date API data limitation)";
+    public static final String VALIDATION_YEAR_MAX = "Year must be 2030 or earlier (Nager.Date API data limitation)";
     public static final String VALIDATION_LIMIT_MIN = "Limit must be at least 1";
     public static final String VALIDATION_LIMIT_MAX = "Limit cannot exceed 20";
 }

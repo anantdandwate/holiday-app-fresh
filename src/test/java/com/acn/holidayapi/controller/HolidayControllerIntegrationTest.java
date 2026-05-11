@@ -156,27 +156,63 @@ class HolidayControllerIntegrationTest {
         // This is framework behavior, not business logic to test
 
         @Test
-        @DisplayName("GET /api/v1/holidays/weekday-count - Invalid year (too low)")
+        @DisplayName("GET /api/v1/holidays/weekday-count - Invalid year (below 2015)")
         void testGetWeekdayHolidayCounts_YearTooLow() throws Exception {
                 // Act & Assert
                 mockMvc.perform(get("/api/v1/holidays/weekday-count")
-                                .param("year", "1800")
+                                .param("year", "2014")
                                 .param("countryCodes", "US"))
-                                .andExpect(status().isBadRequest());
+                                .andExpect(status().isBadRequest())
+                                .andExpect(jsonPath("$.message").value(containsString("Validation failed")));
 
                 verify(holidayService, never()).getNonWeekendHolidayCounts(anyInt(), any());
         }
 
         @Test
-        @DisplayName("GET /api/v1/holidays/weekday-count - Invalid year (too high)")
+        @DisplayName("GET /api/v1/holidays/weekday-count - Invalid year (above 2030)")
         void testGetWeekdayHolidayCounts_YearTooHigh() throws Exception {
                 // Act & Assert
                 mockMvc.perform(get("/api/v1/holidays/weekday-count")
-                                .param("year", "3000")
+                                .param("year", "2031")
                                 .param("countryCodes", "US"))
-                                .andExpect(status().isBadRequest());
+                                .andExpect(status().isBadRequest())
+                                .andExpect(jsonPath("$.message").value(containsString("Validation failed")));
 
                 verify(holidayService, never()).getNonWeekendHolidayCounts(anyInt(), any());
+        }
+
+        @Test
+        @DisplayName("GET /api/v1/holidays/weekday-count - Valid year boundary (2015)")
+        void testGetWeekdayHolidayCounts_MinValidYear() throws Exception {
+                // Arrange
+                Map<String, Long> counts = Map.of("US", 10L);
+                doNothing().when(countryValidationService).validateCountryCode(anyString());
+                when(holidayService.getNonWeekendHolidayCounts(eq(2015), any())).thenReturn(counts);
+
+                // Act & Assert
+                mockMvc.perform(get("/api/v1/holidays/weekday-count")
+                                .param("year", "2015")
+                                .param("countryCodes", "US"))
+                                .andExpect(status().isOk());
+
+                verify(holidayService).getNonWeekendHolidayCounts(eq(2015), any());
+        }
+
+        @Test
+        @DisplayName("GET /api/v1/holidays/weekday-count - Valid year boundary (2030)")
+        void testGetWeekdayHolidayCounts_MaxValidYear() throws Exception {
+                // Arrange
+                Map<String, Long> counts = Map.of("US", 10L);
+                doNothing().when(countryValidationService).validateCountryCode(anyString());
+                when(holidayService.getNonWeekendHolidayCounts(eq(2030), any())).thenReturn(counts);
+
+                // Act & Assert
+                mockMvc.perform(get("/api/v1/holidays/weekday-count")
+                                .param("year", "2030")
+                                .param("countryCodes", "US"))
+                                .andExpect(status().isOk());
+
+                verify(holidayService).getNonWeekendHolidayCounts(eq(2030), any());
         }
 
         @Test
@@ -245,5 +281,69 @@ class HolidayControllerIntegrationTest {
 
                 verify(countryValidationService).validateCountryCode("XX");
                 verify(holidayService, never()).getCommonHolidays(anyInt(), anyString(), anyString());
+        }
+
+        @Test
+        @DisplayName("GET /api/v1/holidays/common - Invalid year (below 2015)")
+        void testGetCommonHolidays_YearTooLow() throws Exception {
+                // Act & Assert
+                mockMvc.perform(get("/api/v1/holidays/common")
+                                .param("year", "2014")
+                                .param("countryCode1", "US")
+                                .param("countryCode2", "GB"))
+                                .andExpect(status().isBadRequest())
+                                .andExpect(jsonPath("$.message").value(containsString("Validation failed")));
+
+                verify(holidayService, never()).getCommonHolidays(anyInt(), anyString(), anyString());
+        }
+
+        @Test
+        @DisplayName("GET /api/v1/holidays/common - Invalid year (above 2030)")
+        void testGetCommonHolidays_YearTooHigh() throws Exception {
+                // Act & Assert
+                mockMvc.perform(get("/api/v1/holidays/common")
+                                .param("year", "2031")
+                                .param("countryCode1", "US")
+                                .param("countryCode2", "GB"))
+                                .andExpect(status().isBadRequest())
+                                .andExpect(jsonPath("$.message").value(containsString("Validation failed")));
+
+                verify(holidayService, never()).getCommonHolidays(anyInt(), anyString(), anyString());
+        }
+
+        @Test
+        @DisplayName("GET /api/v1/holidays/common - Valid year boundary (2015)")
+        void testGetCommonHolidays_MinValidYear() throws Exception {
+                // Arrange
+                List<DeduplicatedHolidayDto> holidays = List.of();
+                doNothing().when(countryValidationService).validateCountryCode(anyString());
+                when(holidayService.getCommonHolidays(2015, "US", "GB")).thenReturn(holidays);
+
+                // Act & Assert
+                mockMvc.perform(get("/api/v1/holidays/common")
+                                .param("year", "2015")
+                                .param("countryCode1", "US")
+                                .param("countryCode2", "GB"))
+                                .andExpect(status().isOk());
+
+                verify(holidayService).getCommonHolidays(2015, "US", "GB");
+        }
+
+        @Test
+        @DisplayName("GET /api/v1/holidays/common - Valid year boundary (2030)")
+        void testGetCommonHolidays_MaxValidYear() throws Exception {
+                // Arrange
+                List<DeduplicatedHolidayDto> holidays = List.of();
+                doNothing().when(countryValidationService).validateCountryCode(anyString());
+                when(holidayService.getCommonHolidays(2030, "US", "GB")).thenReturn(holidays);
+
+                // Act & Assert
+                mockMvc.perform(get("/api/v1/holidays/common")
+                                .param("year", "2030")
+                                .param("countryCode1", "US")
+                                .param("countryCode2", "GB"))
+                                .andExpect(status().isOk());
+
+                verify(holidayService).getCommonHolidays(2030, "US", "GB");
         }
 }

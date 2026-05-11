@@ -169,7 +169,7 @@ Returns the number of holidays falling on weekdays (Monday-Friday) for each coun
 
 **Parameters**:
 
-- `year` (query): Year to query (1900-2100)
+- `year` (query): Year to query (2015-2030)
 - `countryCodes` (query): Comma-separated country codes (e.g., "US,GB,DE")
 
 **Example**:
@@ -196,7 +196,7 @@ Returns holidays celebrated on the same date in both countries, with local names
 
 **Parameters**:
 
-- `year` (query): Year to query (1900-2100)
+- `year` (query): Year to query (2015-2030)
 - `countryCode1` (query): First country code
 - `countryCode2` (query): Second country code
 

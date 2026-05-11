@@ -78,7 +78,7 @@ public class HolidayController {
                         })
         public ResponseEntity<Map<String, Long>> getWeekdayHolidayCounts(
 
-                        @RequestParam @NotNull(message = "Year is required") @Min(value = 1900, message = Constants.VALIDATION_YEAR_MIN) @Max(value = 2100, message = Constants.VALIDATION_YEAR_MAX) @Parameter(description = "Year to query (1900-2100)", example = "2024") Integer year,
+                        @RequestParam @NotNull(message = "Year is required") @Min(value = 2015, message = Constants.VALIDATION_YEAR_MIN) @Max(value = 2030, message = Constants.VALIDATION_YEAR_MAX) @Parameter(description = "Year to query (2015-2030)", example = "2024") Integer year,
 
                         @RequestParam @NotNull(message = "Country codes are required") @Size(min = 1, message = "At least one country code required") @Parameter(description = "Comma-separated country codes", example = "US,GB,DE") List<String> countryCodes) {
                 log.info("GET /api/v1/holidays/weekday-count?year={}&countryCodes={}",
@@ -108,7 +108,7 @@ public class HolidayController {
                         })
         public ResponseEntity<List<DeduplicatedHolidayDto>> getCommonHolidays(
 
-                        @RequestParam @NotNull(message = "Year is required") @Min(value = 1900, message = Constants.VALIDATION_YEAR_MIN) @Max(value = 2100, message = Constants.VALIDATION_YEAR_MAX) @Parameter(description = "Year to query (1900-2100)", example = "2024") Integer year,
+                        @RequestParam @NotNull(message = "Year is required") @Min(value = 2015, message = Constants.VALIDATION_YEAR_MIN) @Max(value = 2030, message = Constants.VALIDATION_YEAR_MAX) @Parameter(description = "Year to query (2015-2030)", example = "2024") Integer year,
 
                         @RequestParam @NotBlank(message = Constants.VALIDATION_COUNTRY_CODE_BLANK) @Size(min = 2, max = 2, message = Constants.VALIDATION_COUNTRY_CODE_SIZE) @Parameter(description = "First country code", example = "US") String countryCode1,
 
