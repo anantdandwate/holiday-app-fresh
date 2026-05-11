@@ -9,26 +9,6 @@ import java.time.LocalDate;
 
 /**
  * Immutable domain model representing a public holiday.
- *
- * <p>
- * This model maps to the Nager.Date API response schema.
- * Uses Lombok's {@code @Value} for immutability and {@code @Builder}
- * for flexible object construction in tests.
- *
- * <p>
- * <b>Immutability Benefits:</b>
- * <ul>
- * <li>Thread-safe by design - can be safely shared across threads</li>
- * <li>Prevents accidental state mutation bugs</li>
- * <li>Can be safely cached and shared without defensive copying</li>
- * <li>All fields are final, no setters generated</li>
- * </ul>
- *
- * <p>
- * <b>Design Choice:</b> {@code @Value} instead of {@code @Data}
- * because {@code @Data} generates setters making objects mutable.
- *
- * @since 1.0.0
  */
 @Value // Creates immutable class with final fields, no setters
 @Builder

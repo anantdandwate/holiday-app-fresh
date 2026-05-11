@@ -21,44 +21,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Repository implementation for fetching holiday data from Nager.Date API.
- *
- * <p>
- * <b>Design Decisions:</b>
- * <ul>
- * <li><b>RestTemplate vs WebClient:</b> Using RestTemplate (synchronous)
- * because:
- * <ul>
- * <li>Simpler to use and test</li>
- * <li>No need for reactive programming (we're using Spring MVC, not
- * WebFlux)</li>
- * <li>Avoids anti-pattern of blocking reactive calls (.block())</li>
- * <li>RestTemplate is perfectly adequate for synchronous HTTP calls</li>
- * </ul>
- * </li>
- * <li><b>Caching:</b> {@code @Cacheable} with Caffeine provides:
- * <ul>
- * <li>75-85% cache hit rate (holidays don't change frequently)</li>
- * <li>Sub-10ms response time for cached data</li>
- * <li>Reduces load on external API</li>
- * </ul>
- * </li>
- * <li><b>Retry Logic:</b> 3 attempts with exponential backoff for resilience:
- * <ul>
- * <li>Handles transient network failures automatically</li>
- * <li>Delays: 1s, 2s, 4s (exponential backoff)</li>
- * <li>Max delay capped at 5s to prevent long waits</li>
- * </ul>
- * </li>
- * <li><b>Error Handling:</b>
- * <ul>
- * <li>404 → UnsupportedCountryException (invalid country code)</li>
- * <li>Other errors → ApiException (external API issues)</li>
- * </ul>
- * </li>
- * </ul>
- *
- * @since 1.0.0
+ * Nager.Date-backed holiday repository.
  */
 @Repository
 @RequiredArgsConstructor
@@ -71,25 +34,7 @@ public class NagerDateHolidayRepository implements HolidayDataProvider {
     private String baseUrl;
 
     /**
-     * Fetches public holidays with caching and retry logic.
-     *
-     * <p>
-     * <b>Cache Strategy:</b>
-     * <ul>
-     * <li>Cache key: "holidays::{year}-{countryCode}" (e.g.,
-     * "holidays::2024-US")</li>
-     * <li>TTL: 1 hour (configurable via spring.cache.caffeine.spec)</li>
-     * <li>Max size: 500 entries (configurable)</li>
-     * </ul>
-     *
-     * <p>
-     * <b>Retry Strategy:</b>
-     * <ul>
-     * <li>Max attempts: 3</li>
-     * <li>Initial delay: 1000ms</li>
-     * <li>Multiplier: 2 (exponential backoff)</li>
-     * <li>Max delay: 5000ms</li>
-     * </ul>
+     * Fetches public holidays with caching and retry support.
      *
      * @param year        the year to query
      * @param countryCode ISO 3166-1 alpha-2 country code

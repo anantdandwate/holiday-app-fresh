@@ -9,23 +9,7 @@ import java.time.LocalDateTime;
 import java.util.Map;
 
 /**
- * Standardized error response DTO for all API errors.
- *
- * <p>
- * Provides consistent error structure across all endpoints,
- * making it easier for clients to handle errors uniformly.
- *
- * <p>
- * <b>Design Choice:</b> Using dedicated DTO instead of
- * {@code Map<String, Object>} provides:
- * <ul>
- * <li>Type safety at compile time</li>
- * <li>Clear API documentation</li>
- * <li>Consistent error structure</li>
- * <li>Easy to serialize/deserialize</li>
- * </ul>
- *
- * @since 1.0.0
+ * Standardized error response DTO for API errors.
  */
 @Value
 @Builder

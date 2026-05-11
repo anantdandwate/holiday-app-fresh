@@ -7,7 +7,6 @@ package com.acn.holidayapi.util;
  * Centralizes magic values and configuration constants
  * that are used across multiple classes.
  *
- * @since 1.0.0
  */
 public final class Constants {
 

@@ -14,20 +14,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Repository for fetching supported countries from Nager.Date API.
- *
- * <p>
- * <b>Design Decisions:</b>
- * <ul>
- * <li><b>Caching:</b> Countries are cached indefinitely (they rarely
- * change)</li>
- * <li><b>Fallback:</b> If API fails, returns hardcoded list of 30+ common
- * countries</li>
- * <li><b>Graceful Degradation:</b> Service remains functional even if API is
- * down</li>
- * </ul>
- *
- * @since 1.0.0
+ * Nager.Date-backed country repository.
  */
 @Repository
 @RequiredArgsConstructor
@@ -40,14 +27,7 @@ public class NagerDateCountryRepository implements CountryDataProvider {
     private String baseUrl;
 
     /**
-     * Fetches supported countries with caching and fallback.
-     *
-     * <p>
-     * <b>Cache Strategy:</b> Cache indefinitely since country list is stable
-     *
-     * <p>
-     * <b>Fallback Strategy:</b> If API fails, return hardcoded list of
-     * 30+ major countries to ensure service availability.
+     * Fetches supported countries with fallback support.
      *
      * @return list of supported countries
      */
@@ -76,11 +56,7 @@ public class NagerDateCountryRepository implements CountryDataProvider {
     }
 
     /**
-     * Provides fallback list of major countries if API is unavailable.
-     *
-     * <p>
-     * This ensures the service remains operational even when the external
-     * API is down. Includes 30+ major countries covering most use cases.
+     * Provides fallback list of supported countries.
      *
      * @return fallback list of countries
      */

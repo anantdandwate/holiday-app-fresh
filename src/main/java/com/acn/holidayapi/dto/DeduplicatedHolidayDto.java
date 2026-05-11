@@ -14,7 +14,6 @@ import java.util.List;
  * Used for the "common holidays" endpoint which deduplicates holidays
  * by date and combines local names from both countries.
  *
- * @since 1.0.0
  */
 @Value
 @Builder

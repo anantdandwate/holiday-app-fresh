@@ -8,21 +8,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Filters holidays to only include those falling on weekdays (Monday-Friday).
- *
- * <p>
- * <b>Weekend Definition:</b> Saturday and Sunday (universal definition,
- * not country-specific as per assessment requirements).
- *
- * <p>
- * <b>Design Decision:</b> Does NOT consider country-specific weekends
- * (e.g., Friday-Saturday in some Middle Eastern countries) because the
- * assessment specifies universal Saturday/Sunday definition.
- *
- * <p>
- * <b>Algorithm:</b> O(n) time complexity
- *
- * @since 1.0.0
+ * Filters holidays that fall on weekdays.
  */
 @Component
 public class WeekdayHolidaysFilter implements HolidayFilter {

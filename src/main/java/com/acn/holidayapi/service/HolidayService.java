@@ -16,33 +16,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * Service for managing holiday-related business operations.
- *
- * <p>
- * This service coordinates between {@link HolidayDataProvider} for data
- * retrieval
- * and uses Strategy pattern (filters) for flexible holiday processing.
- *
- * <p>
- * <b>SOLID Principles Applied:</b>
- * <ul>
- * <li><b>SRP:</b> Only handles business logic, delegates data access to
- * repository</li>
- * <li><b>OCP:</b> Uses Strategy pattern for extensible filtering (can add new
- * filters without modification)</li>
- * <li><b>DIP:</b> Depends on HolidayDataProvider interface, not concrete
- * class</li>
- * </ul>
- *
- * <p>
- * <b>Thread Safety:</b> This service is stateless and thread-safe.
- * All dependencies are immutable or thread-safe Spring beans.
- *
- * <p>
- * <b>Method Complexity:</b> All methods kept under 20 lines by extracting
- * helper methods for better readability and testability.
- *
- * @since 1.0.0
+ * Service layer for holiday business logic.
  */
 @Service
 @RequiredArgsConstructor
@@ -61,19 +35,6 @@ public class HolidayService {
 
     /**
      * Retrieves the last N celebrated holidays for a country.
-     *
-     * <p>
-     * <b>Algorithm:</b>
-     * <ol>
-     * <li>Fetch holidays from current year and past N years</li>
-     * <li>Filter to only past holidays (on or before today)</li>
-     * <li>Sort by date descending (most recent first)</li>
-     * <li>Take top N results</li>
-     * </ol>
-     *
-     * <p>
-     * <b>Complexity:</b> O(n log n) time, O(n) space where n = total holidays
-     * fetched
      *
      * @param countryCode ISO 3166-1 alpha-2 country code
      * @return list of last N celebrated holidays
@@ -99,19 +60,6 @@ public class HolidayService {
     /**
      * Counts non-weekend holidays per country and returns in descending order.
      *
-     * <p>
-     * <b>Algorithm:</b>
-     * <ol>
-     * <li>Fetch holidays for each country</li>
-     * <li>Filter to weekdays only (Monday-Friday)</li>
-     * <li>Count holidays per country</li>
-     * <li>Sort by count descending</li>
-     * </ol>
-     *
-     * <p>
-     * <b>Complexity:</b> O(n × m) time where n = countries, m = avg holidays per
-     * country
-     *
      * @param year         the year to query
      * @param countryCodes list of country codes
      * @return map of country code to non-weekend holiday count, sorted descending
@@ -129,19 +77,6 @@ public class HolidayService {
 
     /**
      * Finds holidays celebrated on the same date in both countries.
-     *
-     * <p>
-     * <b>Algorithm:</b>
-     * <ol>
-     * <li>Fetch holidays for both countries</li>
-     * <li>Create HashMap of country1 holidays keyed by date</li>
-     * <li>For each country2 holiday, check if date exists in map</li>
-     * <li>Combine local names from both countries (deduplication)</li>
-     * <li>Sort by date chronologically</li>
-     * </ol>
-     *
-     * <p>
-     * <b>Complexity:</b> O(n + m) time, O(min(n, m)) space
      *
      * @param year         the year to query
      * @param countryCode1 first country code

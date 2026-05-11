@@ -13,26 +13,6 @@ import java.time.Duration;
 
 /**
  * Configuration for RestTemplate HTTP client.
- *
- * <p>
- * <b>Why RestTemplate instead of WebClient?</b>
- * <ul>
- * <li>Simpler for synchronous use cases (we're using Spring MVC, not
- * WebFlux)</li>
- * <li>Avoids blocking anti-pattern (WebClient + .block())</li>
- * <li>Perfectly adequate for our API call patterns</li>
- * <li>Easier to test and mock</li>
- * </ul>
- *
- * <p>
- * <b>Configuration:</b>
- * <ul>
- * <li>Connection timeout: 10 seconds (configurable)</li>
- * <li>Read timeout: 30 seconds (configurable)</li>
- * <li>Connection pooling via SimpleClientHttpRequestFactory</li>
- * </ul>
- *
- * @since 1.0.0
  */
 @Configuration
 @Slf4j
@@ -63,11 +43,7 @@ public class RestTemplateConfig {
     }
 
     /**
-     * Creates request factory with connection pooling.
-     *
-     * <p>
-     * Uses SimpleClientHttpRequestFactory which provides basic
-     * connection pooling via HttpURLConnection.
+     * Creates request factory with configured timeouts.
      *
      * @return configured request factory
      */

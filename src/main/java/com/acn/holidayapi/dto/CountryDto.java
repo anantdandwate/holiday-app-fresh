@@ -13,7 +13,6 @@ import lombok.extern.jackson.Jacksonized;
  * Used for country validation to ensure only supported
  * countries are queried from the Nager.Date API.
  *
- * @since 1.0.0
  */
 @Value
 @Builder

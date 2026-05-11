@@ -11,7 +11,6 @@ package com.acn.holidayapi.exception;
  * <p>
  * Typically results in HTTP 502 Bad Gateway response to clients.
  *
- * @since 1.0.0
  */
 public class ApiException extends RuntimeException {
 

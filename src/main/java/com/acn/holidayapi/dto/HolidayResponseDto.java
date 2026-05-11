@@ -7,19 +7,7 @@ import lombok.Value;
 import java.time.LocalDate;
 
 /**
- * Immutable DTO for holiday response in API endpoints.
- *
- * <p>
- * This DTO represents the public API contract and is separate from
- * the internal domain model {@link com.acn.holidayapi.model.Holiday}.
- * This separation allows:
- * <ul>
- * <li>API contracts to evolve independently of domain logic</li>
- * <li>Domain models to have additional fields not exposed in API</li>
- * <li>Clear API documentation boundary</li>
- * </ul>
- *
- * @since 1.0.0
+ * API response DTO for holiday data.
  */
 @Value
 @Builder
